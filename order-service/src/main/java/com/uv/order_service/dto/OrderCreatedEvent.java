@@ -1,6 +1,6 @@
 package com.uv.order_service.dto;
 
-public record OrderCreateEvent(
+public record OrderCreatedEvent(
         Long orderId,
         Long customerId,
         Long productId,

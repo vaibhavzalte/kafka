@@ -1,13 +1,13 @@
 package com.uv.notification_service.listener;
 
-import com.uv.notification_service.dto.OrderCreateEvent;
+import com.uv.notification_service.dto.OrderCreatedEvent;
 import org.springframework.stereotype.Component;
 
 @Component
 public class OrderEventListener {
 
     // ================= DIRECT EXCHANGE =================
-    public void directOrderListener(OrderCreateEvent event) {
+    public void directOrderListener(OrderCreatedEvent event) {
 
         System.out.println(
                 "NOTIFICATION | DIRECT EXCHANGE | " + event
@@ -15,7 +15,7 @@ public class OrderEventListener {
     }
 
     // ================= TOPIC EXCHANGE =================
-    public void topicOrderListener(OrderCreateEvent event) {
+    public void topicOrderListener(OrderCreatedEvent event) {
 
         System.out.println(
                 "NOTIFICATION | TOPIC EXCHANGE | " + event
@@ -23,7 +23,7 @@ public class OrderEventListener {
     }
 
     // ================= FANOUT EXCHANGE =================
-    public void fanoutOrderListener(OrderCreateEvent event) {
+    public void fanoutOrderListener(OrderCreatedEvent event) {
 
         System.out.println(
                 "NOTIFICATION | FANOUT EXCHANGE | " + event
@@ -31,7 +31,7 @@ public class OrderEventListener {
     }
 
     // ================= HEADERS EXCHANGE =================
-    public void headersOrderListener(OrderCreateEvent event) {
+    public void headersOrderListener(OrderCreatedEvent event) {
 
         System.out.println(
                 "NOTIFICATION | HEADERS EXCHANGE | " + event

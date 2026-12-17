@@ -1,6 +1,6 @@
-package com.uv.inventory_service.dto;
+package com.uv.notification_service.dto;
 
-public record OrderCreateEvent(
+public record OrderCreatedEvent(
         Long orderId,
         Long customerId,
         Long productId,
