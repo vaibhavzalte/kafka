@@ -22,3 +22,28 @@ spring.kafka.producer.key-serializer= org.apache.kafka.common.serialization.Stri
 spring.kafka.producer.value-serializer= org.springframework.kafka.support.serializer.JsonSerializer
 spring.kafka.properties.spring.json.trusted.packages=*
 ````
+
+```mermaid
+flowchart TB
+subgraph Laptop ["OUTSIDE the Building (Your Laptop)"]
+App["Your Code / Terminal<br/>(Customer on the street)"]
+Browser["Your Web Browser<br/>(localhost:7575)"]
+end
+
+    subgraph DockerNet ["INSIDE the Building (Docker Network: kafka-net)"]
+        UI["kafka-ui container<br/>(Restaurant Manager Screen)"]
+        
+        subgraph Kafka ["kafka container (The Kitchen)"]
+            P9092["Door 1: 9092<br/>PLAINTEXT (Public Window)"]
+            P29092["Door 2: 29092<br/>INTERNAL (Staff-Only Door)"]
+            P9093["Door 3: 9093<br/>CONTROLLER (Manager's Office)"]
+        end
+        
+        Vol[("kafka_data volume<br/>(Storage Room / Filing Cabinet)")]
+    end
+
+    App -->|"calls localhost:9092"| P9092
+    Browser -->|"opens localhost:7575"| UI
+    UI -->|"calls kafka:29092"| P29092
+    Kafka ---|"saves orders"| Vol
+```
