@@ -4,7 +4,7 @@ services:
     container_name: kafka
     ports:
       - "9092:9092"
-#      - HOST_PORT: CONTAINER_PORT
+    #      - HOST_PORT: CONTAINER_PORT
     environment:
       # Broker unique Identifier
       KAFKA_NODE_ID: 1
@@ -27,6 +27,8 @@ services:
 
     volumes:
       - kafka_data:/var/lib/kafka/data
+    networks:
+      - kafka-net
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
@@ -39,5 +41,12 @@ services:
       KAFKA_CLUSTERS_0_NAME: local-kafka
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
       DYNAMIC_CONFIG_ENABLED: 'true'
+    networks:
+      - kafka-net
 
+networks:
+  kafka-net:
+
+volumes:
+  kafka_data:
 # docker compose up -d
